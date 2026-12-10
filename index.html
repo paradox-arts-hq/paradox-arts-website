@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paradox Arts · Branding &amp; Rebrands for Startups · Lagos</title>
+<title>Paradox Arts · Startup Branding &amp; Strategic Rebrands · Lagos</title>
 
 <!-- Search & social preview. Live domain: www.paradox-arts.com.
      og:image / twitter:image need an absolute URL. The preview image is
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paradox Arts">
 <meta property="og:locale" content="en_NG">
-<meta property="og:title" content="Paradox Arts · Strategic Branding & Rebrands for Startups">
-<meta property="og:description" content="Brand strategy and identity for startups, and more strategic rebrands for existing brands. We tell it, both sides.">
+<meta property="og:title" content="Paradox Arts · Startup Branding & Strategic Rebrands">
+<meta property="og:description" content="Brand strategy and identity for startups, and for businesses that have outgrown their brand. We tell it, both sides.">
 <meta property="og:image" content="https://www.paradox-arts.com/images/logo/og-image-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -24,8 +24,8 @@
 <meta property="og:url" content="https://www.paradox-arts.com/">
 <link rel="canonical" href="https://www.paradox-arts.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Paradox Arts · Strategic Branding & Rebrands for Startups">
-<meta name="twitter:description" content="Brand strategy and identity for startups, and more strategic rebrands for existing brands. We tell it, both sides.">
+<meta name="twitter:title" content="Paradox Arts · Startup Branding & Strategic Rebrands">
+<meta name="twitter:description" content="Brand strategy and identity for startups, and for businesses that have outgrown their brand. We tell it, both sides.">
 <meta name="twitter:image" content="https://www.paradox-arts.com/images/logo/og-image-v2.jpg">
 <meta name="twitter:image:alt" content="Paradox Arts: We tell your story. Both sides of it.">
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
       "logo": "https://www.paradox-arts.com/images/logo/icon-512.png",
       "image": "https://www.paradox-arts.com/images/logo/og-image-v2.jpg",
       "slogan": "We tell your story. Both sides of it.",
-      "description": "Strategic creative company building brand strategy, identity design and digital experience for startups and for existing brands seeking a more strategic rebrand.",
+      "description": "Strategic creative company building brand strategy, identity design and digital experience for startups and for businesses that have outgrown their brand.",
       "foundingDate": "2017",
       "founder": {
         "@type": "Person",
@@ -454,6 +454,22 @@
   .service .s-num{ font-size:14px; color:var(--orange); font-weight:800; padding-top:.2em; }
   .service h3{ font-size:clamp(18px,2vw,24px); font-weight:800; text-transform:uppercase; letter-spacing:-.01em; }
   .service .s-desc{ margin-top:10px; font-size:13.5px; line-height:1.55; opacity:.65; max-width:34ch; }
+  /* "What's included" under each service: opens and closes like the FAQ, one at a time */
+  .service.has-more{ cursor:pointer; }
+  .svc-toggle{ margin-top:16px; background:none; border:none; padding:0; font:inherit; color:var(--orange); cursor:pointer;
+    font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; display:inline-flex; align-items:center; gap:10px; }
+  .svc-icon{ position:relative; width:10px; height:10px; flex-shrink:0; }
+  .svc-icon::before, .svc-icon::after{ content:""; position:absolute; top:50%; left:0; width:100%; height:1.5px; background:currentColor; transform:translateY(-50%); }
+  .svc-icon::after{ transform:translateY(-50%) rotate(90deg); transition:transform .3s cubic-bezier(.16,1,.3,1); }
+  .service.is-open .svc-icon::after{ transform:translateY(-50%) rotate(0deg); }
+  /* closed lists are also hidden from screen readers; visibility switches off only after the closing slide ends */
+  .svc-more-wrap{ display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .4s cubic-bezier(.16,1,.3,1), visibility 0s linear .4s; }
+  .service.is-open .svc-more-wrap{ grid-template-rows:1fr; visibility:visible; transition:grid-template-rows .4s cubic-bezier(.16,1,.3,1), visibility 0s; }
+  .svc-more-inner{ overflow:hidden; }
+  .svc-list{ list-style:none; margin:0; padding:18px 0 4px; display:grid; gap:12px; max-width:42ch; }
+  .svc-list li{ font-size:13.5px; line-height:1.55; padding-left:14px; border-left:2px solid var(--orange); opacity:.85; }
+  .svc-list li strong{ display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:2px; }
+  .svc-note{ margin-top:14px; font-size:12.5px; line-height:1.5; opacity:.6; max-width:42ch; }
   @media (max-width:760px){ .service-list{ grid-template-columns:1fr; } .service:nth-child(odd){ border-right:none; } }
   .services-note{
     margin-top:80px; padding:36px var(--margin) 0; border-top:1px solid rgba(241,218,196,.18);
@@ -1261,6 +1277,8 @@
   html[data-theme="noir"] .sn-block p{ border-left-color:rgba(237,237,237,.3) !important; }
   html[data-theme="noir"] .services-note{ border-top-color:rgba(237,237,237,.18) !important; }
   html[data-theme="noir"] .sn-block:nth-child(2) .sn-label{ color:#FF5500 !important; }
+  html[data-theme="noir"] :is(.svc-toggle, .svc-icon){ color:#FF5500 !important; }
+  html[data-theme="noir"] .svc-list li{ border-left-color:#FF5500; }
   html[data-theme="noir"] .about-detail{ border-color:#0a0a0a !important; }
   html[data-theme="noir"] .divider{ background:#0a0a0a !important; }
 
@@ -1624,6 +1642,7 @@
   .pi-words{ opacity:1; }
   .doodle path, .doodle circle{ stroke-dashoffset:0; }
   .faq-a-wrap{ grid-template-rows:1fr; }
+  .svc-more-wrap{ grid-template-rows:1fr; visibility:visible; }
 </style>
 </noscript>
 
@@ -1714,7 +1733,7 @@
   <div class="hero-sub">
     <div class="hero-tag">
       <span class="hero-kicker">Brand Strategy &amp; Design Studio</span>
-      Strategy and design, argued into one brand, so how you look matches what you're building. For startups getting it right from day one, and businesses that have outgrown their brand.
+      Strategy you can see. Design you can explain. So the right people understand what you do, and take you seriously. For startups getting it right from day one, and businesses that have outgrown their brand.
     </div>
     <div class="hero-note">two sides. one idea.</div>
   </div>
@@ -1759,7 +1778,7 @@
    ===================================================================== */
 window.PX_PROJECTS = {
     'prime-ignites': {
-      card:{"name": "Prime Ignites", "status": "2026 · Brand System Complete", "meta": "Brand Strategy, Identity, UI/UX Direction, Technology Innovation Studio", "img": "images/prime-ignites/pi-logo-colour-variants.jpg", "alt": "Prime Ignites logo on approved backgrounds", "size": "big", "tone": "navy"},
+      card:{"name": "Prime Ignites", "status": "2026 · Brand System Complete", "meta": "From contractor to technology innovation studio.", "img": "images/prime-ignites/pi-logo-colour-variants.jpg", "alt": "Prime Ignites logo on approved backgrounds", "size": "big", "tone": "navy"},
       eyebrow:'Project 001 · 2026 · Brand System Complete', title:'Prime Ignites', meta:'Brand Strategy, Identity, UI/UX Direction · Technology Innovation Studio',
       body:"<p>Prime Ignites is a technology innovation studio dedicated to engineering high-fidelity software systems and scalable digital solutions for the modern technological landscape. It exists to ignite progress through structured innovation, combining software engineering, product development, research, and talent cultivation within one technological ecosystem, more than a service provider, it's built to help organisations turn ideas into reliable digital infrastructure and intelligent platforms.</p><p><strong>The Problem.</strong> Prime Ignites had experience through SaaS contracting in the United States but lacked a formal identity and a public-facing system of its own. With plans to establish a Lagos branch, it needed to look as credible and considered as the infrastructure it aimed to build.</p><p><strong>The Strategic Move.</strong> Position Prime Ignites as a technology innovation studio built on disciplined engineering, product development, research, talent cultivation, and collaborative intelligence.</p><p><strong>What We Built.</strong></p><ul><li>Brand strategy</li><li>Tagline direction</li><li>Logo and visual identity</li><li>Brand guidelines</li><li>Company letterhead</li><li>UI/UX direction supplied to a third-party web designer for website implementation</li></ul><p><strong>Outcome.</strong> Prime Ignites now presents as a technology innovation studio, not a contractor. primeignites.com runs on the new system, and Prime Ignites kept Paradox Arts on for ongoing strategy and brand support.</p>",
       snapshot:[ {label:'Timeline', value:'2026'}, {label:'Engagement', value:'Brand system, then ongoing support'}, {label:'Deliverables', value:'6 core assets'} ],
@@ -1814,7 +1833,7 @@ window.PX_PROJECTS = {
       note:"Only public-facing identity and collateral are shown here. Project strategy documents, website PRDs, and other active internal working documents remain confidential."
     },
     'limitless-cf': {
-      card:{"name": "Limitless CF", "status": "2026–Present · Ongoing", "meta": "Brand System, Weekly Content & Digital Direction, Faith Community · Stafford, Texas", "img": "images/lcf/lcf-cover-kingdom-of-god.jpg", "alt": "Limitless Christian Fellowship sermon banner, The Kingdom of God", "size": "full", "tone": "navy", "aria": "Open Limitless Christian Fellowship case study"},
+      card:{"name": "Limitless CF", "status": "2026–Present · Ongoing", "meta": "One system, every Thursday since May 2026.", "img": "images/lcf/lcf-cover-kingdom-of-god.jpg", "alt": "Limitless Christian Fellowship sermon banner, The Kingdom of God", "size": "full", "tone": "navy", "aria": "Open Limitless Christian Fellowship case study"},
       eyebrow:'Project 002 · 2026–Present · Ongoing', title:'Limitless Christian Fellowship', meta:'Brand System, Weekly Content & Digital Direction · Faith Community, Stafford, Texas',
       body:"<p>Limitless Christian Fellowship is a faith community in Stafford, Texas. It is intended to welcome people across nations, ethnicities, and socioeconomic backgrounds through the love of God demonstrated by Christ.</p><p><strong>The Problem.</strong> The fellowship was growing but lacked a coherent, modern, minimalist communications system. It needed to feel welcoming, spiritually grounded, youthful, multicultural, contemporary, community-led, energetic, reverent, and accessible.</p><p><strong>The Strategic Move.</strong> Build a flexible identity that works consistently across changing weekly communication needs, without becoming repetitive.</p><p><strong>What We Built.</strong></p><ul><li>Brand strategy</li><li>Logo and mark</li><li>Colour and typography system</li><li>Brand guidelines</li><li>Social-media templates</li><li>Instagram launch/introduction carousel</li><li>Sermon-screen and livestream graphics</li><li>Event flyers</li><li>Service announcements</li><li>YouTube thumbnails</li><li>Website / landing-page UI/UX direction</li><li>Video editing</li><li>Content instruction and content ideas</li></ul><p>This is an ongoing contract started in 2026. Weekly support includes YouTube thumbnails, Instagram posts, TikTok engagement content, video editing, and creative direction.</p><p><strong>Outcome.</strong> Every Thursday since May 2026 has run on one system: 20 YouTube thumbnails, 4 flyers and the livestream graphics, delivered weekly to the church's media team.</p>",
       snapshot:[ {label:'Timeline', value:'2026–Present'}, {label:'Engagement', value:'Ongoing weekly retainer'}, {label:'Deliverables', value:'13 deliverable types'} ],
@@ -1879,7 +1898,7 @@ window.PX_PROJECTS = {
       note:"Short-form reels run on the same visual system as the screens above: same type, same palette, same restraint."
     },
     'mac-ignites': {
-      card:{"name": "Mac Ignites", "status": "2026 · Completed", "meta": "Brand Strategy, Visual Identity, Website Direction, Third-Party Customer Service", "img": "images/mac/mac-app-icon.jpg", "alt": "Mac Ignites app icon", "tone": "navy"},
+      card:{"name": "Mac Ignites", "status": "2026 · Completed", "meta": "From generic and informal to one system everywhere.", "img": "images/mac/mac-app-icon.jpg", "alt": "Mac Ignites app icon", "tone": "navy"},
       eyebrow:'Project 003 · 2026 · Completed', title:'Mac Ignites', meta:'Brand Strategy, Visual Identity, Website Direction · Third-Party Customer Service',
       body:"<p>Mac Ignites is a third-party customer-service company that serves clients across industries.</p><p><strong>The Problem.</strong> It lacked a distinct visual identity and a website. Its previous presentation was generic and informal.</p><p><strong>The Strategic Move.</strong> Use the identity to build trust through visual clarity.</p><p><strong>What We Built.</strong></p><ul><li>Brand strategy</li><li>Logo and visual identity</li><li>Brand guidelines</li><li>Website UI/UX direction</li><li>Website design/development through a third-party web designer</li><li>Staff ID cards</li></ul><p><strong>Outcome.</strong> Mac Ignites replaced a generic, informal look with one system clients now meet everywhere: macignites.com, staff ID cards and branded apparel.</p>",
       snapshot:[ {label:'Timeline', value:'2026'}, {label:'Engagement', value:'Project-based, completed'}, {label:'Deliverables', value:'6 core assets'} ],
@@ -1914,7 +1933,7 @@ window.PX_PROJECTS = {
       note:"Typography: Raleway for headlines, Poppins for body copy and web content, both free for commercial use to keep the system easy to hand off. Founder identity, internal strategy, client information, and staff personal data are kept off this page; the ID card shown is a sample layout, not a real staff record."
     },
     'ration': {
-      card:{"name": "Ration", "status": "2025 · Startup Concept", "meta": "Brand Strategy, Identity & App UI/UX, Food-Delivery Concept · Nigeria", "img": "images/ration/ration-coming-soon.jpg", "alt": "Ration prelaunch announcement"},
+      card:{"name": "Ration", "status": "2025 · Startup Concept", "meta": "From idea to launch-ready concept.", "img": "images/ration/ration-coming-soon.jpg", "alt": "Ration prelaunch announcement"},
       eyebrow:'Project 004 · 2025 · Startup Concept', title:'Ration', meta:'Brand Strategy, Identity & App UI/UX · Food-Delivery Concept, Nigeria',
       body:"<p>Ration is a startup concept intended for Nigeria. It is not a launched food-delivery service.</p><p><strong>The Problem.</strong> It needed a complete brand identity and app UI/UX direction.</p><p><strong>The Strategic Move.</strong> Stand out from common food-delivery visual conventions with a deep blue-grey and orange system. Deep blue-grey gives a dependable base; orange adds appetite, momentum, and contrast. The R monogram contains a strategically placed spoon and fork to signal \"ready to eat.\"</p><p><strong>What We Built.</strong></p><ul><li>Brand strategy</li><li>Competitor research</li><li>Naming and tagline direction</li><li>Brand voice and core values</li><li>Logo and spoon-and-fork R monogram</li><li>Visual identity</li><li>Colour and typography system</li><li>Brand guidelines</li><li>App UI/UX</li><li>One social-media launch asset</li></ul><p><strong>Outcome.</strong> Brand design and app UI/UX were completed as a launch-ready concept foundation.</p>",
       snapshot:[ {label:'Timeline', value:'2025'}, {label:'Engagement', value:'Startup concept engagement'}, {label:'Deliverables', value:'10 deliverable types'} ],
@@ -1962,7 +1981,7 @@ window.PX_PROJECTS = {
       ]
     },
     'capital-africa': {
-      card:{"name": "Capital Africa", "status": "2024–2025", "meta": "Lead Designer, Social Content & Brand Implementation, HR & Talent Management", "img": "images/ca/ca-team-bonding-cta.jpg", "alt": "Capital Africa Instagram post", "tone": "violet"},
+      card:{"name": "Capital Africa", "status": "2024–2025", "meta": "Faster content, more consistent posting.", "img": "images/ca/ca-team-bonding-cta.jpg", "alt": "Capital Africa Instagram post", "tone": "violet"},
       eyebrow:'Project 005 · 2024–2025', title:'Capital Africa', meta:'Lead Designer · Social Content, Campaign Support & Brand Implementation · HR & Talent Management, Nigeria',
       body:"<p>Capital Africa is a Nigeria-based human-resources and talent-management organisation. Its work includes recruitment and placement, portfolio and capital management, capital development, and talent bonding. This page covers an in-house role as the company's only designer, from March 2024 to July 2025, rather than an agency-client relationship.</p><p><strong>The Problem.</strong> Its design delivery was inconsistent. It needed a strong social-media foundation that communicated what it did before people read the caption.</p><p><strong>The Strategic Move.</strong> Maintain the existing brand voice while turning the brand guide into a practical content system that could support multiple recurring formats.</p><p><strong>What We Built.</strong></p><ul><li>Social-media design</li><li>Design templates</li><li>Content direction</li><li>Social-media strategy</li><li>Carousels and educational content</li><li>Quote cards</li><li>Employer-branding content</li><li>Service-promotion content</li><li>Internal communication materials</li><li>Visual campaign support</li><li>Proposal, pitch-deck, and pitch-document design</li><li>Ongoing implementation of the existing brand guidelines</li></ul><p><strong>Outcome.</strong> Faster content production, more consistent posting, greater practical value from the existing brand guide, and a more dependable visual foundation for communicating services, expertise, culture, and educational material.</p>",
       snapshot:[ {label:'Timeline', value:'2024–2025'}, {label:'Engagement', value:'Sole in-house designer'}, {label:'Deliverables', value:'12 deliverable types'} ],
@@ -2018,7 +2037,7 @@ window.PX_PROJECTS = {
       note:"Client-specific pitch and proposal materials made in the same system are kept off this page; names, figures, and contact details in that work stay confidential to the client."
     },
     'jbb-global-services': {
-      card:{"name": "JBB Global Services", "status": "2024–2025 · Brand Refresh", "meta": "Brand Strategy, Logo Refresh & Stationery, Bakery & Table Water · Delta, Nigeria", "img": "images/jbb/jbb-letterhead-new.jpg", "alt": "JBB Global Services refreshed letterhead", "size": "wide", "tone": "navy", "ba": true},
+      card:{"name": "JBB Global Services", "status": "2024–2025 · Brand Refresh", "meta": "From dated and informal to clear and professional.", "img": "images/jbb/jbb-letterhead-new.jpg", "alt": "JBB Global Services refreshed letterhead", "size": "wide", "tone": "navy", "ba": true},
       eyebrow:'Project 006 · 2024–2025', title:'JBB Global Services', meta:'Brand Strategy, Logo Refresh & Stationery · Bakery & Table Water, Delta, Nigeria',
       body:"<p>JBB Global Services is principally involved in bakery and table water and operates in Delta, Nigeria. This was a freelance client engagement.</p><p><strong>The Problem.</strong> The old identity was difficult to use, informal, and visually dated. It did not support a business aiming to reach a wider national market.</p><p><strong>The Strategic Move.</strong> Retain the globe from the previous identity because it represented the company's ambition to penetrate the national market, and rebuild it as a cleaner, more reproducible, more professional globe-and-orbit system. Drag the slider to see the difference for yourself.</p><p><strong>What We Built.</strong></p><ul><li>Brand strategy</li><li>Logo refresh</li><li>Letterhead</li><li>Business card</li><li>Stationery</li><li>Print-ready assets</li><li>Letterhead produced in collaboration with third-party print services</li></ul><p>Alongside the refresh, the work extended to clearer communication with trade buyers and customers.</p><p><strong>Outcome.</strong> A clearer, more professional, more usable identity for formal stationery and customer-facing materials.</p>",
       snapshot:[ {label:'Timeline', value:'2024–2025'}, {label:'Engagement', value:'Freelance client engagement'}, {label:'Deliverables', value:'7 deliverable types'} ],
@@ -2046,7 +2065,7 @@ window.PX_PROJECTS = {
       note:"Bank information, personal phone numbers, personal emails, signatures, registration details, and other confidential operational details have been redacted from the stationery and print visuals shown."
     },
     'jobrown-global-venture': {
-      card:{"name": "Jobrown Global Venture", "status": "2025 · Completed", "meta": "Brand Strategy, Identity & Business Materials, Oil & Gas Services", "img": "images/jobrown/jobrown-mockup-collection.jpg", "alt": "Jobrown Global Venture stationery mockup", "tone": "orange"},
+      card:{"name": "Jobrown Global Venture", "status": "2025 · Completed", "meta": "A complete, professional brand for a new business.", "img": "images/jobrown/jobrown-mockup-collection.jpg", "alt": "Jobrown Global Venture stationery mockup", "tone": "orange"},
       eyebrow:'Project 007 · 2025 · Completed', title:'Jobrown Global Venture', meta:'Brand Strategy, Identity & Business Materials · Oil & Gas Services',
       body:"<p>Jobrown Global Venture is a new oil-and-gas-services business.</p><p><strong>The Problem.</strong> A new business needed a credible, complete brand launch foundation for formal B2B contexts.</p><p><strong>The Strategic Move.</strong> Use a flame-and-droplet symbol built from nested chevrons. The droplet suggests resource, flow, technical handling, and operational discipline. The flame suggests energy, output, ambition, and forward movement. Nested chevrons create a controlled, engineered rather than generic visual character, and the colour progression from red through orange and amber to gold suggests energy moving toward value and refined output.</p><p><strong>What We Built.</strong></p><ul><li>Brand strategy</li><li>Naming and tagline direction</li><li>Logo and visual identity</li><li>Colour and typography system</li><li>Letterhead</li><li>Business card</li><li>Envelope</li><li>Single service flyer</li></ul><p><strong>Outcome.</strong> A completed brand-launch system that provides a coherent, professional foundation for introducing the business and communicating its services.</p>",
       snapshot:[ {label:'Timeline', value:'2025'}, {label:'Engagement', value:'Brand-launch project'}, {label:'Deliverables', value:'8 deliverable types'} ],
@@ -2244,21 +2263,21 @@ window.PX_RENDER = function(id, slugs, offset){
     <p style="margin-top:18px; max-width:460px; font-size:15px; line-height:1.6; opacity:.75;">Brand strategy and identity design from Lagos, Nigeria, five disciplines, one point of view, working with clients worldwide.</p>
   </div>
   <div class="service-list">
-    <div class="service magnetic"><div class="s-num">01</div><div><h3>Brand Strategy</h3><p class="s-desc">The thinking before the pretty part: who you're for, what you stand for, why anyone should care.</p></div></div>
-    <div class="service magnetic"><div class="s-num">02</div><div><h3>Visual Identity</h3><p class="s-desc">Marks, colour, type, and every piece of collateral that carries them, built to look like one thing wherever it shows up.</p></div></div>
-    <div class="service magnetic"><div class="s-num">03</div><div><h3>Digital Experience</h3><p class="s-desc">Websites and interfaces built to carry the brand, not just display it.</p></div></div>
-    <div class="service magnetic"><div class="s-num">04</div><div><h3>Campaign &amp; Content</h3><p class="s-desc">Photography, video, motion, and the campaigns built around them, directed to stop a scroll and still sound like you.</p></div></div>
-    <div class="service magnetic"><div class="s-num">05</div><div><h3>Ongoing Brand Support</h3><p class="s-desc">Ongoing creative direction, design support, brand governance, and practical execution that keeps the system coherent as your business grows.</p></div></div>
+    <div class="service magnetic has-more"><div class="s-num">01</div><div><h3>Brand Strategy</h3><p class="s-desc">The thinking before the pretty part: who you're for, what you stand for, why anyone should care.</p><button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svcMore01">What's included<span class="svc-icon" aria-hidden="true"></span></button><div class="svc-more-wrap" id="svcMore01" role="region" aria-label="What's included: Brand Strategy"><div class="svc-more-inner"><ul class="svc-list"><li><strong>Who you're for</strong>Your audiences, and why they choose you or don't.</li><li><strong>Where you stand</strong>How up to eight competitors look, and what they say.</li><li><strong>Why anyone should care</strong>Your positioning, and what sets you apart.</li><li><strong>What you stand for</strong>Purpose, values and personality.</li><li><strong>What you say</strong>Your core message, tagline and voice. Naming too, if you need it.</li><li><strong>How you should look</strong>The creative direction your identity is built on.</li></ul></div></div></div></div>
+    <div class="service magnetic has-more"><div class="s-num">02</div><div><h3>Visual Identity</h3><p class="s-desc">Marks, colour, type and the rules that hold them together, built to look like one thing wherever it shows up.</p><button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svcMore02">What's included<span class="svc-icon" aria-hidden="true"></span></button><div class="svc-more-wrap" id="svcMore02" role="region" aria-label="What's included: Visual Identity"><div class="svc-more-inner"><ul class="svc-list"><li><strong>Marks</strong>Your full logo suite, in every version you'll need.</li><li><strong>Colour and type</strong>A colour system (HEX, RGB, CMYK, Pantone), typefaces and a visual language.</li><li><strong>The rules that hold them together</strong>Brand guidelines of about 24–30 pages.</li><li><strong>Your files, owned</strong>AI, EPS, SVG, PDF, PNG and JPG files, yours on full payment.</li><li><strong>Add-ons</strong>Stationery and other collateral, quoted separately.</li></ul><p class="svc-note">Three directions to choose from, then two rounds of refinement.</p></div></div></div></div>
+    <div class="service magnetic has-more"><div class="s-num">03</div><div><h3>Digital Experience</h3><p class="s-desc">Websites and interfaces, planned and designed to carry the brand, not just display it.</p><button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svcMore03">What's included<span class="svc-icon" aria-hidden="true"></span></button><div class="svc-more-wrap" id="svcMore03" role="region" aria-label="What's included: Digital Experience"><div class="svc-more-inner"><ul class="svc-list"><li><strong>What the site must do</strong>A Web Direction PRD: what each page is for, and what it must say.</li><li><strong>How it looks and works</strong>UI/UX design for sites, landing pages and apps, quoted separately.</li><li><strong>How it gets found</strong>Page titles, descriptions and how each page shows up on Google.</li><li><strong>Ready to build</strong>A handover your own developer can build from: PRD, designs and files.</li></ul></div></div></div></div>
+    <div class="service magnetic has-more"><div class="s-num">04</div><div><h3>Campaign &amp; Content</h3><p class="s-desc">Video, motion, and the campaigns built around them, directed to stop a scroll and still sound like you.</p><button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svcMore04">What's included<span class="svc-icon" aria-hidden="true"></span></button><div class="svc-more-wrap" id="svcMore04" role="region" aria-label="What's included: Campaign &amp; Content"><div class="svc-more-inner"><ul class="svc-list"><li><strong>Campaigns</strong>Launch carousels, flyers and campaign graphics.</li><li><strong>A content system</strong>Templates for the posts you make again and again.</li><li><strong>Video and motion</strong>Editing, reels and thumbnails.</li><li><strong>Content direction</strong>Social strategy, and ideas your team can run with.</li><li><strong>Pitch materials</strong>Proposals and pitch decks.</li></ul></div></div></div></div>
+    <div class="service magnetic has-more"><div class="s-num">05</div><div><h3>Ongoing Brand Support</h3><p class="s-desc">Ongoing creative direction, design support, brand governance, and practical execution that keeps the system coherent as your business grows.</p><button class="svc-toggle" type="button" aria-expanded="false" aria-controls="svcMore05">What's included<span class="svc-icon" aria-hidden="true"></span></button><div class="svc-more-wrap" id="svcMore05" role="region" aria-label="What's included: Ongoing Brand Support"><div class="svc-more-inner"><ul class="svc-list"><li><strong>Reserved time</strong>A monthly retainer, with time set aside for you.</li><li><strong>Weekly production</strong>Recurring content, delivered on a set schedule.</li><li><strong>Creative direction</strong>Someone to say “that’s off-brand” before it ships.</li><li><strong>Strategy as you grow</strong>Strategy that keeps up as the business changes.</li><li><strong>Brand governance</strong>Guidelines kept up to date.</li></ul></div></div></div></div>
     <a class="service service--cta magnetic" href="#start"><div class="s-num">→</div><div><h3>Not Sure Where To Start?</h3><p class="s-desc">Every project begins with a short conversation. See the four ways in.</p></div></a>
   </div>
   <div class="services-note">
     <div class="sn-block reveal">
       <div class="sn-label">Who It's For</div>
-      <p><strong>Built for startups, and for existing brands ready for a more strategic rebrand.</strong> If you are launching and want the brand right from day one, or your identity, website, or message no longer matches the business you have become, that is where we do our best work.</p>
+      <p><strong>Built for startups, and for businesses that have outgrown their brand.</strong> When you're launching, you need to be taken seriously before you have a track record. When you've grown, your identity, website or message no longer matches the business you've become. Those two moments are where we do our best work, for clients who want both the thinking and the craft.</p>
     </div>
     <div class="sn-block reveal">
-      <div class="sn-label">The Approach</div>
-      <p>Working globally across industries, Paradox Arts combines strategy and design to make complex businesses clearer, more distinct, and more useful.</p>
+      <div class="sn-label">Why Paradox Arts</div>
+      <p>Most studios pick strategy or design. We do both as one process, so the thinking shows in the design and every choice has a reason you can explain. You also get a system that works everywhere, not one-off files; honest feedback, even when it's unwelcome; and a studio that treats your outcome as its own.</p>
     </div>
   </div>
 </section>
@@ -2305,7 +2324,7 @@ window.PX_RENDER = function(id, slugs, offset){
       <div class="entry-num">02</div>
       <h3>Identity Sprint</h3>
       <p>A focused engagement to get your logo, colour, and type system built and documented, fast, without a full campaign attached.</p>
-      <dl class="entry-facts"><div><dt>Typical length</dt><dd>15 working days</dd></div><div><dt>You leave with</dt><dd>Your logo, colour and type system, and a short guideline. Letterhead and stationery are included or quoted separately.</dd></div></dl>
+      <dl class="entry-facts"><div><dt>Typical length</dt><dd>15 working days</dd></div><div><dt>You leave with</dt><dd>Your logo, colour and type system, and a short guideline. Letterhead and stationery are quoted separately.</dd></div></dl>
       <button type="button" class="entry-cta" aria-label="Start here: Identity Sprint">Start here →</button>
     </div>
     <div class="entry-card magnetic" data-need="Website / digital experience">
@@ -2395,7 +2414,7 @@ window.PX_RENDER = function(id, slugs, offset){
     </div>
     <div class="about-copy">
       <h2>Who is Paradox Arts?</h2>
-      <p class="who">Paradox Arts is a Nigerian strategic creative company built on a refusal to pick a side. Most studios default to one pole: pure strategy without craft, or pure aesthetics with no thinking behind it. Both fail the same way. They don't hold up under pressure. We make the two argue instead, structure against risk, logic against imagination, until something both defensible and alive comes out the other side. Every project on this page is evidence of that argument, not a portfolio piece dressed up to look impressive.</p>
+      <p class="who">Paradox Arts is a Nigerian strategic creative company built on a refusal to pick a side. Most studios default to one pole: pure strategy without craft, or pure aesthetics with no thinking behind it. Both fail the same way. They don't hold up under pressure. We bring the two together instead: the strategy shows in the design, and every design choice has a reason. That's how the work ends up both defensible and alive. Every project on this page is proof of it, not a portfolio piece dressed up to look impressive.</p>
       <p class="who">Paradox Arts is led by Oluwadamilare Taiwo, a brand strategist and designer working with founders since 2017.</p>
       <span class="intro-scrawl" style="margin-top:20px; display:inline-block;">* if it doesn't hold tension, it's not a Paradox project.</span>
     
@@ -2417,7 +2436,7 @@ window.PX_RENDER = function(id, slugs, offset){
     </div>
     <div class="vm-block reveal">
       <div class="vm-label">Mission</div>
-      <p>Paradox Arts helps startups and existing brands turn strategic clarity into visual identity and digital experience, combining brand strategy, design, and technology so that what a company believes and what it looks like are the same thing.</p>
+      <p>Paradox Arts helps startups, and businesses that have outgrown their brand, turn strategic clarity into visual identity and digital experience, combining brand strategy, design, and technology so that what a company believes and what it looks like are the same thing.</p>
     </div>
   </div>
 </section>
@@ -2450,7 +2469,7 @@ window.PX_RENDER = function(id, slugs, offset){
         <span class="faq-q-text"><span class="faq-num">03</span>Do you only take on full brand systems?</span>
         <span class="faq-icon" aria-hidden="true"></span>
       </button>
-      <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">No. A full identity build is common, but so are smaller starting points like a Brand Audit or an Identity Sprint. We focus on startups and on existing brands that want a more strategic rebrand.</p></div></div>
+      <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">No. A full identity build is common, but so are smaller starting points like a Brand Audit or an Identity Sprint. We focus on startups and on businesses that have outgrown their brand.</p></div></div>
     </div>
     <div class="faq-item reveal">
       <button class="faq-q" type="button" aria-expanded="false">
@@ -2471,7 +2490,7 @@ window.PX_RENDER = function(id, slugs, offset){
         <span class="faq-q-text"><span class="faq-num">06</span>Who do you work with?</span>
         <span class="faq-icon" aria-hidden="true"></span>
       </button>
-      <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Startups that want the brand built properly from day one, and existing brands that have outgrown theirs and want a more strategic rebrand.</p></div></div>
+      <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Startups that want the brand right from day one, and businesses that have outgrown theirs.</p></div></div>
     </div>
   </div>
 </section>
@@ -2639,7 +2658,7 @@ window.PX_RENDER = function(id, slugs, offset){
     <h3 id="pxFounderTitle">Oh. You Found It.</h3>
     <p><span class="lead">Most people don't click dots.</span>They scroll past the margins, skim the headlines, and miss what's happening beneath the surface. If you were curious enough to find this hidden note, you're exactly the type of person we build for.</p>
     <p style="margin-top:16px;">We started Paradox Arts out of Lagos back in 2017, and formalised it in February 2025, around a pretty simple idea: creativity and strategy, order and chaos, structure and experimentation aren't supposed to get along. Pure strategy without craft is boring. Pure craft without strategy is useless.</p>
-    <p style="margin-top:16px;">We don't choose between strategy and design. We make them argue until the work is right. We build visual identities and digital systems for startups and existing brands who want both the thinking and the craft, who notice the details, and who've outgrown generic templates.</p>
+    <p style="margin-top:16px;">We don't choose between strategy and design. We bring them together until the work is right. We build visual identities and digital systems for startups and for businesses that have outgrown their brand: people who want both the thinking and the craft, and who notice the details.</p>
     <p style="margin-top:16px;">Thanks for paying attention. There's still more hidden here, if you know where to look.</p>
     <p style="margin-top:22px; font-weight:800; text-transform:uppercase; font-size:13px; letter-spacing:.04em; opacity:1;">Oluwadamilare Taiwo.<br><span style="font-weight:500; text-transform:none; letter-spacing:normal; opacity:.7;">Founder, Paradox Arts.</span></p>
   </div>
@@ -4086,6 +4105,30 @@ window.PX_RENDER = function(id, slugs, offset){
       if(!isOpen){
         item.classList.add('is-open');
         btn.setAttribute('aria-expanded','true');
+        playTone('mech');
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     14b. SERVICES — each service's "What's included" list opens and
+          closes like the FAQ: one at a time, so the section stays short.
+          A click anywhere on the row toggles it, except inside the
+          open list itself.
+     --------------------------------------------------------- */
+  const svcRows = document.querySelectorAll('.service.has-more');
+  svcRows.forEach(row=>{
+    const btn = row.querySelector('.svc-toggle');
+    row.addEventListener('click', e=>{
+      if(e.target.closest('.svc-more-wrap')) return;
+      const isOpen = row.classList.contains('is-open');
+      svcRows.forEach(other=>{
+        other.classList.remove('is-open');
+        other.querySelector('.svc-toggle')?.setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        row.classList.add('is-open');
+        btn?.setAttribute('aria-expanded','true');
         playTone('mech');
       }
     });

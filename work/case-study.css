@@ -314,6 +314,22 @@
   .service .s-num{ font-size:14px; color:var(--orange); font-weight:800; padding-top:.2em; }
   .service h3{ font-size:clamp(18px,2vw,24px); font-weight:800; text-transform:uppercase; letter-spacing:-.01em; }
   .service .s-desc{ margin-top:10px; font-size:13.5px; line-height:1.55; opacity:.65; max-width:34ch; }
+  /* "What's included" under each service: opens and closes like the FAQ, one at a time */
+  .service.has-more{ cursor:pointer; }
+  .svc-toggle{ margin-top:16px; background:none; border:none; padding:0; font:inherit; color:var(--orange); cursor:pointer;
+    font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; display:inline-flex; align-items:center; gap:10px; }
+  .svc-icon{ position:relative; width:10px; height:10px; flex-shrink:0; }
+  .svc-icon::before, .svc-icon::after{ content:""; position:absolute; top:50%; left:0; width:100%; height:1.5px; background:currentColor; transform:translateY(-50%); }
+  .svc-icon::after{ transform:translateY(-50%) rotate(90deg); transition:transform .3s cubic-bezier(.16,1,.3,1); }
+  .service.is-open .svc-icon::after{ transform:translateY(-50%) rotate(0deg); }
+  /* closed lists are also hidden from screen readers; visibility switches off only after the closing slide ends */
+  .svc-more-wrap{ display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .4s cubic-bezier(.16,1,.3,1), visibility 0s linear .4s; }
+  .service.is-open .svc-more-wrap{ grid-template-rows:1fr; visibility:visible; transition:grid-template-rows .4s cubic-bezier(.16,1,.3,1), visibility 0s; }
+  .svc-more-inner{ overflow:hidden; }
+  .svc-list{ list-style:none; margin:0; padding:18px 0 4px; display:grid; gap:12px; max-width:42ch; }
+  .svc-list li{ font-size:13.5px; line-height:1.55; padding-left:14px; border-left:2px solid var(--orange); opacity:.85; }
+  .svc-list li strong{ display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:2px; }
+  .svc-note{ margin-top:14px; font-size:12.5px; line-height:1.5; opacity:.6; max-width:42ch; }
   @media (max-width:760px){ .service-list{ grid-template-columns:1fr; } .service:nth-child(odd){ border-right:none; } }
   .services-note{
     margin-top:80px; padding:36px var(--margin) 0; border-top:1px solid rgba(241,218,196,.18);
@@ -1121,6 +1137,8 @@
   html[data-theme="noir"] .sn-block p{ border-left-color:rgba(237,237,237,.3) !important; }
   html[data-theme="noir"] .services-note{ border-top-color:rgba(237,237,237,.18) !important; }
   html[data-theme="noir"] .sn-block:nth-child(2) .sn-label{ color:#FF5500 !important; }
+  html[data-theme="noir"] :is(.svc-toggle, .svc-icon){ color:#FF5500 !important; }
+  html[data-theme="noir"] .svc-list li{ border-left-color:#FF5500; }
   html[data-theme="noir"] .about-detail{ border-color:#0a0a0a !important; }
   html[data-theme="noir"] .divider{ background:#0a0a0a !important; }
 
