@@ -1,6 +1,6 @@
 # Paradox Arts website
 
-The portfolio site for Paradox Arts, a strategic branding studio in Lagos: [paradox-arts.com](https://www.paradox-arts.com).
+The portfolio site for Paradox Arts, a strategic creative company in Lagos: [paradox-arts.com](https://www.paradox-arts.com).
 
 A static site. Everything in this folder is the website, and `index.html` is the homepage. The case-study pages in `work/` are generated from `index.html` by one small script (see "Case-study pages" below).
 
